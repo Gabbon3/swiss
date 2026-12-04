@@ -5,15 +5,16 @@ namespace plugins.regexgrep
     public class RegexGrepSettings
     {
         // --- ARGOMENTI FISSI ---
-        [Fixed(0, "percorso", "La directory di partenza (usa '.' per la cartella corrente)")]
-        public string TargetPath { get; set; } = string.Empty;
 
-        [Fixed(1, "pattern", "Il pattern regex da ricercare")]
+        [Fixed(0, "pattern", "Il pattern regex da ricercare")]
         public string Pattern { get; set; } = string.Empty;
 
         // --- OPZIONI ---
 
-        // configurazione
+        // CONFIGURAZIONE
+
+        [Option(CliMeta.PathFlag, CliMeta.PathDesc, "Configurazione")]
+        public string? TargetPath { get; set; } = null;
 
         [Option(CliMeta.SilenceFlag, CliMeta.SilenceDesc, "Configurazione")]
         public bool Silence { get; set; } = false;
@@ -44,7 +45,7 @@ namespace plugins.regexgrep
         [Option(CliMeta.MinimalOutputFlag, CliMeta.MinimalOutputDesc, "Configurazione")]
         public bool MinimalOutput { get; set; } = false;
 
-        // filtri
+        // FILTRI
 
         [Option("dir-exclude|ex", "Aggiunge cartelle da escludere (separate da virgola)", "Filtri")]
         public string? ExcludeDirs { get; set; }
@@ -52,8 +53,11 @@ namespace plugins.regexgrep
         [Option("dir-include|in", "Riabilita cartelle escluse di default (separate da virgola)", "Filtri")]
         public string? IncludeDirs { get; set; }
 
-        [Option("pattern|p", "Cerca solo nei file che corrispondono al pattern regex", "Filtri")]
+        [Option(CliMeta.FilePatternFlag, CliMeta.FilePatternDesc, "Filtri")]
         public string? PatternFileFilter { get; set; }
+
+        [Option(CliMeta.PatternMatchTypeFlag, CliMeta.PatternMatchTypeDescription, "Filtri")]
+        public PatternMatchType PatternMatchType { get; set; } = PatternMatchType.Auto;
 
         [Option(CliMeta.DateAfterFlag, CliMeta.DateAfterDesc, "Filtri")]
         public RelativeDateTime? DateAfter { get; set; }

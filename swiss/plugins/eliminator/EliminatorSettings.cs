@@ -41,7 +41,7 @@ namespace plugins.eliminator
 
         // --- opzioni di filtraggio ---
 
-        [Option("pattern|p", CliMeta.FilePatternDesc, "Filtri")]
+        [Option(CliMeta.FilePatternFlag, CliMeta.FilePatternDesc, "Filtri")]
         public string? Pattern { get; set; }
 
         [Option(CliMeta.PatternMatchTypeFlag, CliMeta.PatternMatchTypeDescription, "Filtri")]

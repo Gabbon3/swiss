@@ -15,8 +15,8 @@ public static class CliMeta
     public const string MaxSizeDesc = "Considera i file con dimensione <= di quella indicata (es: 5m - 5MB, 500 - 500 byte). Unita: b byte, k KB, m MB, g GB, t TB";
     
 
-    public const string FilePatternFlag = "pattern|p";
-    public const string FilePatternDesc = "Pattern per filtrare i nomi (in auto: testo semplice cerca una sottostringa, * o ? attivano il glob; usa * per tutti)";
+    public const string FilePatternFlag = "file-pattern|p";
+    public const string FilePatternDesc = "Pattern per filtrare i nomi (usato in combinazione con --match-type, in auto (default): testo semplice cerca una sottostringa, * o ? attivano il glob; usa * per tutti)";
 
     public const string PatternMatchTypeFlag = "match-type|mt";
     public const string PatternMatchTypeDescription = "Modalita' di match: auto (default: testo senza wildcard = sottostringa, * o ? = glob), glob (corrispondenza dell'intero nome con * e ?), fixed (ricerca per sottostringa), regex";
@@ -26,6 +26,8 @@ public static class CliMeta
 
 
     // --- FLAG E DESCRIZIONI: CONFIGURAZIONE ---
+    public const string PathFlag = "path|P";
+    public const string PathDesc = "La directory su cui lavorare (usa '.' per la cartella corrente)";
     public const string ThreadsFlag = "threads|t";
     public const string ThreadsDesc = "Numero di thread da usare durante l'esecuzione (default: numero di core)";
     public const string SilenceFlag = "silence|s";

@@ -258,7 +258,10 @@ namespace plugins.eliminator
             // ignore errors deve essere disattivato per poter tracciare gli errori
             if (State.LogErrors && !State.IgnoreErrors)
             {
-                State.ErrorLogPath = Path.Combine(Path.GetTempPath(), "swiss", "eliminator", $"eliminator_{DateTime.Now:yyyyMMdd_HHmmss}.log");
+                string errorLogDir = Path.Combine(Path.GetTempPath(), "swiss", "eliminator");
+                Directory.CreateDirectory(errorLogDir);
+                // ---
+                State.ErrorLogPath = Path.Combine(errorLogDir, $"eliminator_{DateTime.Now:yyyyMMdd_HHmmss}.log");
                 var output = FastPrinter.GenerateFastOutput(OutputFormat.Json, true, State.ErrorLogPath);
                 var options = new FastPrinter.FastPrinterOptions(
                     output: output,

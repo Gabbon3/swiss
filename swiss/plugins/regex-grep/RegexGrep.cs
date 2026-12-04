@@ -332,7 +332,7 @@ namespace plugins.regexgrep
             var filterOpts = new FileFilterFactory.FilterOptions(
                 // forzo il glob per semplicita
                 Pattern: settings.PatternFileFilter,
-                MatchType: PatternMatchType.Regex,
+                MatchType: settings.PatternMatchType,
                 DateBefore: settings.DateBefore,
                 DateAfter: settings.DateAfter
             );

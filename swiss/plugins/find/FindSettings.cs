@@ -4,16 +4,15 @@ namespace plugins.find
 {
     public class FindSettings
     {
-        // --- ARGOMENTI FISSI ---
-        [Fixed(0, "percorso", "La directory di partenza (usa '.' per la cartella corrente)")]
-        public string TargetPath { get; set; } = string.Empty;
-
         // Pattern è opzionale, ma essendo Fixed, la sua presenza dipende dalla lunghezza degli argomenti. 
         // Se non fornito, il nostro ParseSettings lo lascerà a string.Empty o null
-        [Fixed(1, "pattern", "Pattern per filtrare i nomi (in auto: testo semplice cerca una sottostringa, * o ? attivano il glob; usa * per tutti) cambia modalità con --match-type")]
-        public string? Pattern { get; set; }
+        [Fixed(0, "pattern", "Pattern per filtrare i nomi (in auto: testo semplice cerca una sottostringa, * o ? attivano il glob; usa * per tutti) cambia modalità con --match-type")]
+        public string? Pattern { get; set; } = null;
 
         #region Configurazione
+
+        [Option(CliMeta.PathFlag, CliMeta.PathDesc, "Configurazione")]
+        public string? TargetPath { get; set; } = null;
 
         [Option("dirs|d", "Includi le cartelle nella ricerca", "Configurazione")]
         public bool Dirs { get; set; }

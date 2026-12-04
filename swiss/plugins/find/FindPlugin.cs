@@ -94,10 +94,11 @@ class FindPlugin : Plugin
         }
 
         // print di avvio
-        if (!settings.MinimalOutput) {
+        if (!settings.MinimalOutput || !settings.Silence)
+        {
             ConsolePlus.Write($"[Cyan]#[/] Avvio ricerca...\n");
         }
-            
+
         State = new FindState();
         // 2. valido e parsifico le settings
         if (!ParseAndValidateSettings(settings, ct)) return;
@@ -162,7 +163,8 @@ class FindPlugin : Plugin
 
         // ---
 
-        if (settings.Threads < 1 || settings.Threads > 128) {
+        if (settings.Threads < 1 || settings.Threads > 128)
+        {
             PrintError($"Il numero di threads inserito non è valido: {settings.Threads}");
             return false;
         }
@@ -247,7 +249,7 @@ class FindPlugin : Plugin
         // DIRECTORY (EXCLUDE)
         // se il pattern è vuoto non perdo tempo a provare a crearlo
         if (string.IsNullOrEmpty(settings.ExcludeDirsPattern)) return true;
-        
+
         // filtro molto semplice fatto solo sul nome, da espandere in futuro con altri filtri magari
         var directoryFilter = new FileFilterFactory.FilterOptions(
             Pattern: settings.ExcludeDirsPattern,

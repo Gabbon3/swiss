@@ -102,17 +102,20 @@ public abstract class Plugin
     /// <param name="inputPath">percorso preso dagli args</param>
     /// <param name="checkPath">se true controlla se il path esuste</param>
     /// <returns></returns>
-    protected string? ParsePath(string inputPath, bool checkPath = false)
+    protected string? ParsePath(string? inputPath, bool checkPath = false)
     {
-        string path = inputPath;
-        if (inputPath == ".")
+        string? path = inputPath;
+        // se il path è "." o vuoto, uso la cartella corrente
+        if (inputPath == "." || string.IsNullOrEmpty(inputPath))
         {
             path = Environment.CurrentDirectory;
         }
+        // se il path inizia con "./", lo interpreto relativo alla cartella corrente
         else if (inputPath.StartsWith("./") || inputPath.StartsWith($".{Path.DirectorySeparatorChar}"))
         {
             path = Path.Combine(Environment.CurrentDirectory, inputPath[2..]);
         }
+        // se richiesto, controllo che il path esista
         if (checkPath && !Path.Exists(path))
         {
             PrintError($"Il percorso non esiste: {path}");
