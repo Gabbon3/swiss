@@ -102,7 +102,7 @@ public abstract class Plugin
     /// <param name="inputPath">percorso preso dagli args</param>
     /// <param name="checkPath">se true controlla se il path esuste</param>
     /// <returns></returns>
-    protected string? ParsePath(string? inputPath, bool checkPath = false)
+    protected string ParsePath(string? inputPath, bool checkPath = false)
     {
         string? path = inputPath;
         // se il path è "." o vuoto, uso la cartella corrente
@@ -118,10 +118,9 @@ public abstract class Plugin
         // se richiesto, controllo che il path esista
         if (checkPath && !Path.Exists(path))
         {
-            PrintError($"Il percorso non esiste: {path}");
-            return null;
+            throw new ArgumentException($"Il percorso non esiste: {path}");
         }
-        return path;
+        return path!;
     }
 
     /// <summary>

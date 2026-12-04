@@ -5,12 +5,14 @@ namespace plugins.count
     public class CountSettings
     {
         // --- ARGOMENTI FISSI ---
-        [Fixed(0, "percorso", "La directory di partenza (usa '.' per la cartella corrente)")]
-        public string TargetPath { get; set; } = string.Empty;
 
         // --- CONFIGURAZIONE ---
-        [Option("directory|d", "Include anche le cartelle nel conteggio finale", "Configurazione")]
-        public bool IncludeDirectory { get; set; }
+
+        [Option(CliMeta.PathFlag, CliMeta.PathDesc, "Configurazione")]
+        public string? TargetPath { get; set; } = null;
+
+        [Option("dirs|d", "Conta le cartelle anziché i file", "Configurazione")]
+        public bool Dirs { get; set; }
 
         [Option(CliMeta.HiddenFlag, CliMeta.HiddenDesc, "Configurazione")]
         public bool IncludeHidden { get; set; } = false;

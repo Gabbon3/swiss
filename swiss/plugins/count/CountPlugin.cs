@@ -20,20 +20,14 @@ namespace plugins.count
             var settings = ParseSettings<CountSettings>(args);
 
             // gestione Help o argomenti mancanti
-            if (args.Length < 1 || args.Contains("--help") || string.IsNullOrEmpty(settings.TargetPath))
+            if (args.Length == 0 || args.Contains("--help"))
             {
                 Help();
                 return;
             }
 
             // setup del percorso root
-            string root = settings.TargetPath == "." ? Directory.GetCurrentDirectory() : settings.TargetPath;
-
-            if (!Directory.Exists(root))
-            {
-                PrintError($"Il percorso \"{root}\" non esiste");
-                return;
-            }
+            string root = ParsePath(settings.TargetPath, true);
 
             // FILTRO FILES
 
@@ -88,7 +82,7 @@ namespace plugins.count
             {
                 IgnoreInaccessible = true,
                 RecurseSubdirectories = settings.Recursive,
-                ReturnDirectoriesInOutput = settings.IncludeDirectory,
+                ReturnOnlyDirectories = settings.Dirs,
                 Filter = fileFilter,
                 DirectoryExcludeFilter = directoryFilter,
                 SingleReader = true,
@@ -139,13 +133,15 @@ namespace plugins.count
             {
                 ConsolePlus.Write($"\n[Cyan]#[/] Conteggio completato:");
             }
-            ConsolePlus.Write($"[Cyan]*[/] Files: [Yellow]{result.Files:N0}[/]");
-            ConsolePlus.Write($"[Cyan]*[/] Dimensione: [Green]{Formatter.Bytes(result.Bytes)}[/]");
-            if (settings.IncludeDirectory)
+            if (settings.Dirs)
             {
-                ConsolePlus.Write($"[Cyan]*[/] Cartelle: [Blue]{result.Directories:N0}[/]");
+                ConsolePlus.Write($"[Cyan]*[/] Cartelle: [Magenta]{result.Directories:N0}[/]");
             }
-            ConsolePlus.Write($"[Cyan]=[/] Totale elementi: [Magenta]{result.Files + result.Directories:N0}[/]");
+            else
+            {
+                ConsolePlus.Write($"[Cyan]*[/] Files: [Yellow]{result.Files:N0}[/]");
+                ConsolePlus.Write($"[Cyan]*[/] Dimensione: [Green]{Formatter.Bytes(result.Bytes)}[/]");
+            }
         }
 
         public override void Help()
