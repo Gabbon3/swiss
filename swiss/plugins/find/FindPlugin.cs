@@ -87,7 +87,7 @@ class FindPlugin : Plugin
     {
         // 1. ottengo i valori di settings
         var settings = ParseSettings<FindSettings>(args);
-        if (args.Contains("--help") || string.IsNullOrEmpty(settings.TargetPath))
+        if (args.Contains("--help") || args.Length == 0)
         {
             Help();
             return;

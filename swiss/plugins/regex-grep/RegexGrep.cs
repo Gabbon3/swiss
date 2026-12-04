@@ -98,7 +98,7 @@ namespace plugins.regexgrep
         {
             // 1. parsing degli argomenti da linea di comando
             var settings = ParseSettings<RegexGrepSettings>(args);
-            if (args.Contains("--help") || string.IsNullOrEmpty(settings.TargetPath) || string.IsNullOrEmpty(settings.Pattern))
+            if (args.Contains("--help") || args.Length == 0 || string.IsNullOrEmpty(settings.Pattern))
             {
                 Help();
                 return;
