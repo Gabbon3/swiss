@@ -294,7 +294,7 @@ class FindPlugin : Plugin
             Filter = State.FileFilter,
             DirectoryExcludeFilter = State.DirectoryExcludeFilter,
             SingleReader = true,
-            ReturnDirectoriesInOutput = settings.Dirs,
+            ReturnOnlyDirectories = settings.Dirs,
             MaxDegreeOfParallelism = settings.Threads
         };
     }

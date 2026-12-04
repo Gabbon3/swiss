@@ -14,7 +14,7 @@ namespace plugins.find
         [Option(CliMeta.PathFlag, CliMeta.PathDesc, "Configurazione")]
         public string? TargetPath { get; set; } = null;
 
-        [Option("dirs|d", "Includi le cartelle nella ricerca", "Configurazione")]
+        [Option("dirs|d", "Cerca le cartelle anziché i file", "Configurazione")]
         public bool Dirs { get; set; }
 
         [Option(CliMeta.HiddenFlag, CliMeta.HiddenDesc, "Configurazione")]

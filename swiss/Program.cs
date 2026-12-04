@@ -18,7 +18,7 @@ AnsiConsole.Profile.Encoding = System.Text.Encoding.UTF8;
 AnsiConsole.Profile.Capabilities.Ansi = true;
 AnsiConsole.Profile.Capabilities.ColorSystem = ColorSystem.Standard;
 // info sulla versione
-const string version = "2.7.5";
+const string version = "2.7.6";
 const string versionDate = "05.12.2026";
 const string author = "Gabbon3";
 // traccio su event log

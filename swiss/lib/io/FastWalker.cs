@@ -177,6 +177,12 @@ namespace lib.io
                                             return true;
                                         }
 
+                                        // se voglio restituire solo le cartelle, allora ignoro i file
+                                        if (options.ReturnOnlyDirectories)
+                                        {
+                                            return false;
+                                        }
+
                                         localFiles++;
 
                                         // è un file quindi verifico solo se ci sono filtri
@@ -395,6 +401,11 @@ namespace lib.io
                                                 localDirs++;
                                             }
 
+                                            return false;
+                                        }
+
+                                        if (options.ReturnOnlyDirectories)
+                                        {
                                             return false;
                                         }
 
