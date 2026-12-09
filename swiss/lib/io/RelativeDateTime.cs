@@ -22,6 +22,7 @@ namespace lib.io
 
         /// <summary>
         /// Calcola la data relativa passando stringhe come "12d", "5h" o solo "12" (default giorni).
+        /// Se inserisci un orario in formato hh:mm, verrà interpretato come orario relativo alla data corrente.
         /// Restituisce la DateTime corrispettiva sottraendo il valore indicato.
         /// </summary>
         public static bool TryParseRelativeDate(string value, out DateTime result)
@@ -32,6 +33,13 @@ namespace lib.io
                 return false;
 
             value = value.Trim().ToLowerInvariant();
+
+            // Se il valore è nel formato hh:mm, lo interpretiamo come orario relativo alla data corrente.
+            if (DateTime.TryParseExact(value, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime time))
+            {
+                result = NormalizeToUtc(time);
+                return true;
+            }
 
             char unit = value[^1];
             string amountStr;
