@@ -94,7 +94,7 @@ class FindPlugin : Plugin
         }
 
         // print di avvio
-        if (!settings.MinimalOutput || !settings.Silence)
+        if (!settings.MinimalOutput && !settings.Silence)
         {
             ConsolePlus.Write($"[Cyan]#[/] Avvio ricerca...\n");
         }
