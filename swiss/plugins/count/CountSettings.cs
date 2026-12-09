@@ -23,8 +23,8 @@ namespace plugins.count
         [Option("ignore-case|i", "Rende la ricerca del pattern case-insensitive", "Configurazione")]
         public bool IgnoreCase { get; set; }
 
-        [Option(CliMeta.SilenceFlag, CliMeta.SilenceDesc, "Configurazione")]
-        public bool Silence { get; set; } = false;
+        [Option(CliMeta.MinimalOutputFlag, CliMeta.MinimalOutputDesc, "Configurazione")]
+        public bool MinimalOutput { get; set; } = false;
 
         // --- FILTRI ---
 

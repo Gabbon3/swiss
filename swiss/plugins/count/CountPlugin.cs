@@ -13,14 +13,14 @@ namespace plugins.count
             public readonly long Size { get; } = size;
         }
         public override string Name => "count";
-        public override string Description => "Conta il numero di file e/o cartelle";
+        public override string Description => "Conta il numero di file o cartelle";
 
         public override async Task RunAsync(string[] args, CancellationToken ct)
         {
             var settings = ParseSettings<CountSettings>(args);
 
             // gestione Help o argomenti mancanti
-            if (args.Length == 0 || args.Contains("--help"))
+            if (args.Contains("--help") || args.Contains("-h"))
             {
                 Help();
                 return;
@@ -95,7 +95,7 @@ namespace plugins.count
 
             // ESECUZIONE MONITOR PROGRESSIVO UI
             Task? monitorTask = null;
-            if (!settings.Silence)
+            if (!settings.MinimalOutput)
             {
                 monitorTask = Task.Run(async () =>
                 {
@@ -116,7 +116,7 @@ namespace plugins.count
                 ct: ct
             );
 
-            if (!settings.Silence)
+            if (!settings.MinimalOutput)
             {
                 ctsCounterUI.Cancel();
                 if (monitorTask != null) await monitorTask;
@@ -127,11 +127,11 @@ namespace plugins.count
 
             if (ct.IsCancellationRequested)
             {
-                ConsolePlus.Write($"\n[Cyan]#[/] Conteggio parziale completato:");
+                ConsolePlus.Write($"[Cyan]#[/] Conteggio parziale completato:");
             }
             else
             {
-                ConsolePlus.Write($"\n[Cyan]#[/] Conteggio completato:");
+                ConsolePlus.Write($"[Cyan]#[/] Conteggio completato:");
             }
             if (settings.Dirs)
             {
