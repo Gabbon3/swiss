@@ -5,10 +5,11 @@ namespace plugins.eliminator
     public class EliminatorSettings
     {
         // --- ARGOMENTI FISSI ---
-        [Fixed(0, "percorso", "Il percorso target da cui avviare la cancellazione (usa '.' per la cartella corrente)")]
-        public string TargetPath { get; set; } = string.Empty;
 
         // --- opzioni del comando ---
+
+        [Option(CliMeta.PathFlag, CliMeta.PathDesc, "Configurazione")]
+        public string TargetPath { get; set; } = string.Empty;
 
         [Option(CliMeta.WhatIfFlag, CliMeta.WhatIfDescription, "Configurazione")]
         public bool WhatIf { get; set; }

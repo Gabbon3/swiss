@@ -71,7 +71,7 @@ namespace plugins.eliminator
             ConsolePlus.Write($"[DarkGreen]# Avvio Eliminator[/]\n");
             var settings = ParseSettings<EliminatorSettings>(args);
 
-            if (args.Contains("--help") || string.IsNullOrEmpty(settings.TargetPath))
+            if (args.Contains("--help"))
             {
                 Help();
                 return;
@@ -80,12 +80,10 @@ namespace plugins.eliminator
             State = new EliminationState();
 
             // 1. parsing e validazione delle settings
-            if (!ParseAndValidateSettings(settings))
-            {
-                return;
-            }
+            ParseAndValidateSettings(settings);
 
-            // 2. stampo i filtri in uso e chiedo conferma all'utente prima di procedere mostrando i filtri
+            // 2. stampo il path target e i filtri in uso e chiedo conferma all'utente prima di procedere mostrando i filtri
+            ConsolePlus.Write($"[Cyan]# Percorso target: {settings.TargetPath}[/]");
             if (State.FileFilterOptions != null)
             {
                 ConsolePlus.Write(State.FileFilterOptions.ToString());
@@ -118,11 +116,11 @@ namespace plugins.eliminator
                 PrintWarning($"Conferma bypassata con --force|-f.");
             }
 
-            ConsolePlus.Write($"[Cyan]#[/] Avvio cancellazione ... {(State.IsWhatIf ? "(WHAT IF)" : "")}");
-
             // Entro qui per fare cancellazione solo dei file
             if (!State.DirsOnly)
             {
+                ConsolePlus.Write($"[Red]#[/] Avvio cancellazione files ... {(State.IsWhatIf ? "(WHAT IF)" : "")}");
+
                 // traccio il tempo impiegato
                 var stopwatch = Stopwatch.StartNew();
                 var producerTask = CreateProducerTask(settings, ct);
@@ -201,11 +199,13 @@ namespace plugins.eliminator
         /// Analizza e valida i parametri di input.
         /// Accede a: State (per popolarlo)
         /// </summary>
-        private bool ParseAndValidateSettings(EliminatorSettings settings)
+        private void ParseAndValidateSettings(EliminatorSettings settings)
         {
             string? targetPath = ParsePath(settings.TargetPath);
             if (string.IsNullOrEmpty(targetPath))
-                return false;
+            {
+                throw new ArgumentException("Il percorso target non può essere vuoto.");
+            }
 
             FileAttributes targetAttributes;
             try
@@ -214,14 +214,12 @@ namespace plugins.eliminator
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
             {
-                PrintError($"Impossibile accedere al percorso target '{targetPath}': {ex.Message}");
-                return false;
+                throw new ArgumentException($"Impossibile accedere al percorso target '{targetPath}': {ex.Message}");
             }
 
             if ((targetAttributes & FileAttributes.ReparsePoint) != 0)
             {
-                PrintError($"Il percorso target non può essere un collegamento: {targetPath}");
-                return false;
+                throw new ArgumentException($"Il percorso target non può essere un collegamento: {targetPath}");
             }
 
             State.TargetPath = targetPath;
@@ -270,8 +268,6 @@ namespace plugins.eliminator
                 );
                 State.ErrorLogger = new FastPrinter(options);
             }
-
-            return true;
         }
 
         #endregion
@@ -597,11 +593,10 @@ namespace plugins.eliminator
         /// </summary>
         private void PrintFinalStatistics()
         {
-            ConsolePlus.WriteHr(32);
             if (State.IsWhatIf)
             {
-                ConsolePlus.Write($"[Cyan]#[/] Operazione Conclusa.");
-                ConsolePlus.Write($"[Cyan]*[/] File che verrebbero cancellati  : [Cyan]{State.DebugInfo.DroppedFilesCount}[/]");
+                ConsolePlus.Write($"\n[Cyan]#[/] Operazione Conclusa.");
+                ConsolePlus.Write($"[Cyan]*[/] File che verrebbero cancellati  : [Cyan]{State.DebugInfo.DroppedFilesCount:N0}[/]");
                 ConsolePlus.Write($"[Cyan]*[/] Spazio che verrebbe liberato    : [Magenta]{Formatter.Bytes(State.DebugInfo.BytesSaved)}[/]");
             }
             else
@@ -621,7 +616,6 @@ namespace plugins.eliminator
                     ConsolePlus.Write($"[Cyan]*[/] File di log errori : [Gray]{State.ErrorLogPath}[/]");
                 }
             }
-            ConsolePlus.WriteHr(32);
         }
 
         #endregion
@@ -645,13 +639,14 @@ namespace plugins.eliminator
         {
             ct.ThrowIfCancellationRequested();
 
+            // questo metodo può essere eseguito solo se l'utente ha
+            // richiesto la cancellazione delle sole cartelle
             if (!State.DirsOnly)
             {
                 return false;
             }
 
-            if (!State.IsWhatIf)
-                ConsolePlus.Write($"[Green]#[/] Pulizia finale...");
+            ConsolePlus.Write($"[Red]#[/] Avvio cancellazione cartelle ... {(State.IsWhatIf ? "(WHAT IF)" : "")}");
 
             return PruneEmptyDirectories(State.TargetPath, isRoot: true, matchesFilter: true, ct);
         }
@@ -709,9 +704,7 @@ namespace plugins.eliminator
 
                 if (!directory.IsDirectory)
                 {
-                    // In WhatIf i file selezionati saranno eliminati, mentre in DirsOnly o se filtrati resteranno.
-                    if (!State.IsWhatIf || State.DirsOnly || !directory.MatchesFilter)
-                        hasRemainingEntries = true;
+                    hasRemainingEntries = true;
                 }
                 else if (directory.IsReparsePoint)
                     hasRemainingEntries = true;

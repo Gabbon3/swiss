@@ -11,9 +11,6 @@ namespace plugins.count
         [Option(CliMeta.PathFlag, CliMeta.PathDesc, "Configurazione")]
         public string? TargetPath { get; set; } = null;
 
-        [Option("dirs|d", "Conta le cartelle anziché i file", "Configurazione")]
-        public bool Dirs { get; set; }
-
         [Option(CliMeta.HiddenFlag, CliMeta.HiddenDesc, "Configurazione")]
         public bool IncludeHidden { get; set; } = false;
 

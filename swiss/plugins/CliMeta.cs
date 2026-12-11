@@ -36,8 +36,6 @@ public static class CliMeta
     public const string HiddenDesc = "Se attivo include i file nascosti nell'enumerazione";
     public const string MinimalOutputFlag = "minimal|m";
     public const string MinimalOutputDesc = "Se attivo mostra il minimo indispensabile di output a console";
-    public const string JustEnoughOutputFlag = "just-enough-output|jeo";
-    public const string JustEnoughOutputDesc = "Se attivo mostra il minimo indispensabile di output a console";
     public const string WhatIfFlag = "what-if|wi";
     public const string WhatIfDescription = "Se attivo simula le azioni che verrebbero compiute";
 

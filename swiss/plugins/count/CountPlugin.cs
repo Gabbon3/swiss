@@ -82,7 +82,7 @@ namespace plugins.count
             {
                 IgnoreInaccessible = true,
                 RecurseSubdirectories = settings.Recursive,
-                ReturnOnlyDirectories = settings.Dirs,
+                ReturnDirectoriesInOutput = true,
                 Filter = fileFilter,
                 DirectoryExcludeFilter = directoryFilter,
                 SingleReader = true,
@@ -133,15 +133,9 @@ namespace plugins.count
             {
                 ConsolePlus.Write($"[Cyan]#[/] Conteggio completato:");
             }
-            if (settings.Dirs)
-            {
-                ConsolePlus.Write($"[Cyan]*[/] Cartelle: [Magenta]{result.Directories:N0}[/]");
-            }
-            else
-            {
-                ConsolePlus.Write($"[Cyan]*[/] Files: [Yellow]{result.Files:N0}[/]");
-                ConsolePlus.Write($"[Cyan]*[/] Dimensione: [Green]{Formatter.Bytes(result.Bytes)}[/]");
-            }
+            ConsolePlus.Write($"[Cyan]*[/] Files: [Yellow]{result.Files:N0}[/]");
+            ConsolePlus.Write($"[Cyan]*[/] Cartelle: [Magenta]{result.Directories:N0}[/]");
+            ConsolePlus.Write($"[Cyan]*[/] Dimensione: [Green]{Formatter.Bytes(result.Bytes)}[/]");
         }
 
         public override void Help()
